@@ -1054,12 +1054,12 @@ def _dynamic_class_reduce(obj):
 
 def _class_reduce(obj):
     """Select the reducer depending on the dynamic nature of the class obj."""
-    if obj is type(None):  # noqa
+    if obj is type(None):
         return type, (None,)
     elif obj is type(Ellipsis):
         return type, (Ellipsis,)
     elif obj is type(NotImplemented):
-        return type, (NotImplemented,)
+        return type, (Ellipsis,)
     elif obj in _BUILTIN_TYPE_NAMES:
         return _builtin_type, (_BUILTIN_TYPE_NAMES[obj],)
     elif not _should_pickle_by_reference(obj):
