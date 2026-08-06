@@ -1294,7 +1294,7 @@ class Pickler(pickle.Pickler):
         try:
             return super().dump(obj)
         except RuntimeError as e:
-            if len(e.args) > 0 and "recursion" in e.args[0]:
+            if len(e.args) > 1 and "recursion" in e.args[0]:
                 msg = "Could not pickle object as excessively deep recursion required."
                 raise pickle.PicklingError(msg) from e
             else:
