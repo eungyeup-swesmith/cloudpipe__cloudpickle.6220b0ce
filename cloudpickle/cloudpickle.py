@@ -1362,7 +1362,7 @@ class Pickler(pickle.Pickler):
             Notes:
 
             * reducer_override has the priority over dispatch_table-registered
-            reducers.
+              reducers.
             * reducer_override can be used to fix other limitations of
               cloudpickle for other types that suffered from type-specific
               reducers, such as Exceptions. See
@@ -1370,8 +1370,8 @@ class Pickler(pickle.Pickler):
             """
             t = type(obj)
             try:
-                is_anyclass = issubclass(t, type)
-            except TypeError:  # t is not a class (old Boost; see SF #502085)
+                is_anyclass = issubclass(obj, type)
+            except TypeError:
                 is_anyclass = False
 
             if is_anyclass:
@@ -1379,8 +1379,6 @@ class Pickler(pickle.Pickler):
             elif isinstance(obj, types.FunctionType):
                 return self._function_reduce(obj)
             else:
-                # fallback to save_global, including the Pickler's
-                # dispatch_table
                 return NotImplemented
 
     else:
