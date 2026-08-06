@@ -1036,7 +1036,7 @@ def _dynamic_class_reduce(obj):
         return (
             _make_skeleton_enum,
             _enum_getnewargs(obj),
-            _enum_getstate(obj),
+            _class_getstate(obj),
             None,
             None,
             _class_setstate,
