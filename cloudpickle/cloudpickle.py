@@ -773,7 +773,7 @@ def _class_getstate(obj):
             for k in obj.__slots__:
                 clsdict.pop(k, None)
 
-    clsdict.pop("__dict__", None)  # unpicklable property object
+    clsdict.pop("__weakref__", None)
 
     return (clsdict, {})
 
