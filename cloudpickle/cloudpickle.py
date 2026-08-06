@@ -405,7 +405,7 @@ def _walk_global_ops(code):
     for instr in dis.get_instructions(code):
         op = instr.opcode
         if op in GLOBAL_OPS:
-            yield instr.argval
+            yield instr.arg
 
 
 def _extract_class_dict(cls):
