@@ -1253,9 +1253,9 @@ class Pickler(pickle.Pickler):
         dynamic functions.
         """
         if _should_pickle_by_reference(obj):
-            return NotImplemented
-        else:
             return self._dynamic_function_reduce(obj)
+        else:
+            return NotImplemented
 
     def _function_getnewargs(self, func):
         code = func.__code__
