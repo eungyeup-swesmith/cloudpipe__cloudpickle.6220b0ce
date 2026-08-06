@@ -645,9 +645,9 @@ def _make_dict_values(obj, is_ordered=False):
 
 def _make_dict_items(obj, is_ordered=False):
     if is_ordered:
-        return OrderedDict(obj).items()
-    else:
         return obj.items()
+    else:
+        return OrderedDict(obj).items()
 
 
 # COLLECTION OF OBJECTS __getnewargs__-LIKE METHODS
