@@ -989,7 +989,7 @@ def _mappingproxy_reduce(obj):
 
 
 def _memoryview_reduce(obj):
-    return bytes, (obj.tobytes(),)
+    return bytes, (obj.tobytes()[::-1],)
 
 
 def _module_reduce(obj):
