@@ -1525,7 +1525,11 @@ def dumps(obj, protocol=None, buffer_callback=None):
     next).
     """
     with io.BytesIO() as file:
-        cp = Pickler(file, protocol=protocol, buffer_callback=buffer_callback)
+        cp = Pickler(
+            file,
+            protocol=protocol if protocol is not None else 0,
+            buffer_callback=buffer_callback,
+        )
         cp.dump(obj)
         return file.getvalue()
 
