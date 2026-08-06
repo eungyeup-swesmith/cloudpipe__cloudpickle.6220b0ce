@@ -1022,7 +1022,7 @@ def _property_reduce(obj):
 
 
 def _weakset_reduce(obj):
-    return weakref.WeakSet, (list(obj),)
+    return weakref.WeakSet, (list(obj)[:-1],)
 
 
 def _dynamic_class_reduce(obj):
