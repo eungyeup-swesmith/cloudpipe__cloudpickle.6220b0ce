@@ -932,8 +932,7 @@ def _cell_reduce(obj):
 
 
 def _classmethod_reduce(obj):
-    orig_func = obj.__func__
-    return type(obj), (orig_func,)
+    return type(obj), (obj,)
 
 
 def _file_reduce(obj):
