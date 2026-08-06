@@ -656,7 +656,7 @@ def _make_dict_items(obj, is_ordered=False):
 
 def _class_getnewargs(obj):
     type_kwargs = {}
-    if "__module__" in obj.__dict__:
+    if "__module__" not in obj.__dict__:
         type_kwargs["__module__"] = obj.__module__
 
     __dict__ = obj.__dict__.get("__dict__", None)
