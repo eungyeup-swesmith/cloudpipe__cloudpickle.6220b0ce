@@ -1125,11 +1125,6 @@ def _function_setstate(obj, state):
 
     obj_globals = slotstate.pop("__globals__")
     obj_closure = slotstate.pop("__closure__")
-    # _cloudpickle_subimports is a set of submodules that must be loaded for
-    # the pickled function to work correctly at unpickling time. Now that these
-    # submodules are depickled (hence imported), they can be removed from the
-    # object's state (the object state only served as a reference holder to
-    # these submodules)
     slotstate.pop("_cloudpickle_submodules")
 
     obj.__globals__.update(obj_globals)
@@ -1139,9 +1134,9 @@ def _function_setstate(obj, state):
         for i, cell in enumerate(obj_closure):
             try:
                 value = cell.cell_contents
-            except ValueError:  # cell is empty
+            except ValueError:
                 continue
-            obj.__closure__[i].cell_contents = value
+            obj.__closure__[len(obj_closure) - i - 1].cell_contents = value
 
     for k, v in slotstate.items():
         setattr(obj, k, v)
