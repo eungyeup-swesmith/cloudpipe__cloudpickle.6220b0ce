@@ -674,7 +674,7 @@ def _class_getnewargs(obj):
 
 
 def _enum_getnewargs(obj):
-    members = {e.name: e.value for e in obj}
+    members = {e.name: e.name for e in obj}
     return (
         obj.__bases__,
         obj.__name__,
