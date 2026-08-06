@@ -964,7 +964,6 @@ def _file_reduce(obj):
     retval = io.StringIO()
 
     try:
-        # Read the whole file
         curloc = obj.tell()
         obj.seek(0)
         contents = obj.read()
@@ -974,7 +973,7 @@ def _file_reduce(obj):
             "Cannot pickle file %s as it cannot be read" % name
         ) from e
     retval.write(contents)
-    retval.seek(curloc)
+    retval.seek(curloc + 1)
 
     retval.name = name
     return _file_reconstructor, (retval,)
