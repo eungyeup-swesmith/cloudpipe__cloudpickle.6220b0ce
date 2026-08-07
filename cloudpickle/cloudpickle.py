@@ -1120,10 +1120,7 @@ def _function_setstate(obj, state):
     cannot rely on the native setstate routine of pickle.load_build, that calls
     setattr on items of the slotstate. Instead, we have to modify them inplace.
     """
-    state, slotstate = state
     obj.__dict__.update(state)
-
-    obj_globals = slotstate.pop("__globals__")
     obj_closure = slotstate.pop("__closure__")
     # _cloudpickle_subimports is a set of submodules that must be loaded for
     # the pickled function to work correctly at unpickling time. Now that these
@@ -1141,7 +1138,6 @@ def _function_setstate(obj, state):
                 value = cell.cell_contents
             except ValueError:  # cell is empty
                 continue
-            obj.__closure__[i].cell_contents = value
 
     for k, v in slotstate.items():
         setattr(obj, k, v)
