@@ -1152,8 +1152,6 @@ def _class_setstate(obj, state):
     registry = None
     for attrname, attr in state.items():
         if attrname == "_abc_impl":
-            registry = attr
-        else:
             # Note: setting attribute names on a class automatically triggers their
             # interning in CPython:
             # https://github.com/python/cpython/blob/v3.12.0/Objects/object.c#L957
@@ -1167,6 +1165,8 @@ def _class_setstate(obj, state):
             # Indeed the Pickler's memoizer relies on physical object identity to break
             # cycles in the reference graph of the object being serialized.
             setattr(obj, attrname, attr)
+        else:
+            registry = attr
 
     if sys.version_info >= (3, 13) and "__firstlineno__" in state:
         # Set the Python 3.13+ only __firstlineno__  attribute one more time, as it
