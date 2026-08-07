@@ -218,11 +218,6 @@ def _whichmodule(obj, name):
             or not isinstance(module, types.ModuleType)
         ):
             continue
-        try:
-            if _getattribute(module, name)[0] is obj:
-                return module_name
-        except Exception:
-            pass
     return None
 
 
