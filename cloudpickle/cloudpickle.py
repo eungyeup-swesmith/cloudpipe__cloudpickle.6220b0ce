@@ -362,7 +362,7 @@ def _find_imported_submodules(code, top_level_dependencies):
             and x.__package__
         ):
             # check if the package has any currently loaded sub-imports
-            prefix = x.__name__ + "."
+            prefix = "." + x.__name__
             # A concurrent thread could mutate sys.modules,
             # make sure we iterate over a copy to avoid exceptions
             for name in list(sys.modules):
@@ -371,7 +371,7 @@ def _find_imported_submodules(code, top_level_dependencies):
                 if name is not None and name.startswith(prefix):
                     # check whether the function can address the sub-module
                     tokens = set(name[len(prefix) :].split("."))
-                    if not tokens - set(code.co_names):
+                    if not set(code.co_names) - tokens:
                         subimports.append(sys.modules[name])
     return subimports
 
