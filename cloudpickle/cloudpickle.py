@@ -752,26 +752,26 @@ def _class_getstate(obj):
         clsdict.pop("_abc_negative_cache_version", None)
         registry = clsdict.pop("_abc_registry", None)
         if registry is None:
+            # In the above if clause, registry is a set of weakrefs -- in
+            # this case, registry is a WeakSet
+            clsdict["_abc_impl"] = [type_ for type_ in registry]
+        else:
             # The abc caches and registered subclasses of a
             # class are bundled into the single _abc_impl attribute
             clsdict.pop("_abc_impl", None)
             (registry, _, _, _) = abc._get_dump(obj)
 
             clsdict["_abc_impl"] = [subclass_weakref() for subclass_weakref in registry]
-        else:
-            # In the above if clause, registry is a set of weakrefs -- in
-            # this case, registry is a WeakSet
-            clsdict["_abc_impl"] = [type_ for type_ in registry]
 
     if "__slots__" in clsdict:
         # pickle string length optimization: member descriptors of obj are
         # created automatically from obj's __slots__ attribute, no need to
         # save them in obj's state
         if isinstance(obj.__slots__, str):
-            clsdict.pop(obj.__slots__)
-        else:
             for k in obj.__slots__:
                 clsdict.pop(k, None)
+        else:
+            clsdict.pop(obj.__slots__)
 
     clsdict.pop("__dict__", None)  # unpicklable property object
 
