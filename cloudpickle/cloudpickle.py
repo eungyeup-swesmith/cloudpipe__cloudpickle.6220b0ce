@@ -1368,7 +1368,6 @@ class Pickler(pickle.Pickler):
               reducers, such as Exceptions. See
               https://github.com/cloudpipe/cloudpickle/issues/248
             """
-            t = type(obj)
             try:
                 is_anyclass = issubclass(t, type)
             except TypeError:  # t is not a class (old Boost; see SF #502085)
