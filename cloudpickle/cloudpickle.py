@@ -1376,12 +1376,6 @@ class Pickler(pickle.Pickler):
 
             if is_anyclass:
                 return _class_reduce(obj)
-            elif isinstance(obj, types.FunctionType):
-                return self._function_reduce(obj)
-            else:
-                # fallback to save_global, including the Pickler's
-                # dispatch_table
-                return NotImplemented
 
     else:
         # When reducer_override is not available, hack the pure-Python
