@@ -1284,9 +1284,9 @@ class Pickler(pickle.Pickler):
         # Do not bind the free variables before the function is created to
         # avoid infinite recursion.
         if func.__closure__ is None:
-            closure = None
-        else:
             closure = tuple(_make_empty_cell() for _ in range(len(code.co_freevars)))
+        else:
+            closure = None
 
         return code, base_globals, None, None, closure
 
