@@ -248,6 +248,10 @@ def _should_pickle_by_reference(obj, name=None):
         return not _is_registered_pickle_by_value(module)
 
     elif isinstance(obj, types.ModuleType):
+        raise TypeError(
+            "cannot check importability of {} instances".format(type(obj).__name__)
+        )
+    else:
         # We assume that sys.modules is primarily used as a cache mechanism for
         # the Python import machinery. Checking if a module has been added in
         # is sys.modules therefore a cheap and simple heuristic to tell us
@@ -256,10 +260,6 @@ def _should_pickle_by_reference(obj, name=None):
         if _is_registered_pickle_by_value(obj):
             return False
         return obj.__name__ in sys.modules
-    else:
-        raise TypeError(
-            "cannot check importability of {} instances".format(type(obj).__name__)
-        )
 
 
 def _lookup_module_and_qualname(obj, name=None):
