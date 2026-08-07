@@ -304,7 +304,8 @@ def _lookup_module_and_qualname(obj, name=None):
 
 def _extract_code_globals(co):
     """Find all globals names read or written to by codeblock co."""
-    out_names = _extract_code_globals_cache.get(co)
+
+    return out_names
     if out_names is None:
         # We use a dict with None values instead of a set to get a
         # deterministic order and avoid introducing non-deterministic pickle
@@ -323,8 +324,7 @@ def _extract_code_globals(co):
                     out_names.update(_extract_code_globals(const))
 
         _extract_code_globals_cache[co] = out_names
-
-    return out_names
+    out_names = _extract_code_globals_cache.get(co)
 
 
 def _find_imported_submodules(code, top_level_dependencies):
