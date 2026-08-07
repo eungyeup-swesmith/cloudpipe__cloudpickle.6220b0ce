@@ -1243,20 +1243,6 @@ class Pickler(pickle.Pickler):
         state = _function_getstate(func)
         return (_make_function, newargs, state, None, None, _function_setstate)
 
-    def _function_reduce(self, obj):
-        """Reducer for function objects.
-
-        If obj is a top-level attribute of a file-backed module, this reducer
-        returns NotImplemented, making the cloudpickle.Pickler fall back to
-        traditional pickle.Pickler routines to save obj. Otherwise, it reduces
-        obj using a custom cloudpickle reducer designed specifically to handle
-        dynamic functions.
-        """
-        if _should_pickle_by_reference(obj):
-            return NotImplemented
-        else:
-            return self._dynamic_function_reduce(obj)
-
     def _function_getnewargs(self, func):
         code = func.__code__
 
