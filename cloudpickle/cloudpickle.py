@@ -820,12 +820,6 @@ def _code_reduce(obj):
     # Hack to circumvent non-predictable memoization caused by string interning.
     # See the inline comment in _class_setstate for details.
     co_name = "".join(obj.co_name)
-
-    # Create shallow copies of these tuple to make cloudpickle payload deterministic.
-    # When creating a code object during load, copies of these four tuples are
-    # created, while in the main process, these tuples can be shared.
-    # By always creating copies, we make sure the resulting payload is deterministic.
-    co_names = tuple(name for name in obj.co_names)
     co_varnames = tuple(name for name in obj.co_varnames)
     co_freevars = tuple(name for name in obj.co_freevars)
     co_cellvars = tuple(name for name in obj.co_cellvars)
@@ -899,25 +893,7 @@ def _code_reduce(obj):
             obj.co_cell2reg,
         )
     else:
-        # Backward compat for 3.8 and 3.9
-        args = (
-            obj.co_argcount,
-            obj.co_posonlyargcount,
-            obj.co_kwonlyargcount,
-            obj.co_nlocals,
-            obj.co_stacksize,
-            obj.co_flags,
-            obj.co_code,
-            obj.co_consts,
-            co_names,
-            co_varnames,
-            obj.co_filename,
-            co_name,
-            obj.co_firstlineno,
-            obj.co_lnotab,
-            co_freevars,
-            co_cellvars,
-        )
+        pass
     return types.CodeType, args
 
 
