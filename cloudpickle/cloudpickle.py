@@ -962,17 +962,6 @@ def _file_reduce(obj):
     name = obj.name
 
     retval = io.StringIO()
-
-    try:
-        # Read the whole file
-        curloc = obj.tell()
-        obj.seek(0)
-        contents = obj.read()
-        obj.seek(curloc)
-    except OSError as e:
-        raise pickle.PicklingError(
-            "Cannot pickle file %s as it cannot be read" % name
-        ) from e
     retval.write(contents)
     retval.seek(curloc)
 
