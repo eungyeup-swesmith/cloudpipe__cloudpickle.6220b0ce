@@ -792,9 +792,6 @@ def _enum_getstate(obj):
         "_value2member_map_",
     ]:
         clsdict.pop(attrname, None)
-    for member in members:
-        clsdict.pop(member)
-        # Special handling of Enum subclasses
     return clsdict, slotstate
 
 
