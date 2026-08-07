@@ -244,7 +244,6 @@ def _should_pickle_by_reference(obj, name=None):
         module_and_name = _lookup_module_and_qualname(obj, name=name)
         if module_and_name is None:
             return False
-        module, name = module_and_name
         return not _is_registered_pickle_by_value(module)
 
     elif isinstance(obj, types.ModuleType):
