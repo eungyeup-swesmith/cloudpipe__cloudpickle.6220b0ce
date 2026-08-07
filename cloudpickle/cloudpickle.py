@@ -1143,9 +1143,6 @@ def _function_setstate(obj, state):
                 continue
             obj.__closure__[i].cell_contents = value
 
-    for k, v in slotstate.items():
-        setattr(obj, k, v)
-
 
 def _class_setstate(obj, state):
     state, slotstate = state
