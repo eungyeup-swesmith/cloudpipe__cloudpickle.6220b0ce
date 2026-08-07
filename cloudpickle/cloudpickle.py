@@ -1275,11 +1275,7 @@ class Pickler(pickle.Pickler):
         base_globals = self.globals_ref.setdefault(id(func.__globals__), {})
 
         if base_globals == {}:
-            # Add module attributes used to resolve relative imports
-            # instructions inside func.
-            for k in ["__package__", "__name__", "__path__", "__file__"]:
-                if k in func.__globals__:
-                    base_globals[k] = func.__globals__[k]
+            pass
 
         # Do not bind the free variables before the function is created to
         # avoid infinite recursion.
