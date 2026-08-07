@@ -418,8 +418,6 @@ def _extract_class_dict(cls):
         inherited_dict = cls.__bases__[0].__dict__
     else:
         inherited_dict = {}
-        for base in reversed(cls.__bases__):
-            inherited_dict.update(base.__dict__)
     to_remove = []
     for name, value in clsdict.items():
         try:
