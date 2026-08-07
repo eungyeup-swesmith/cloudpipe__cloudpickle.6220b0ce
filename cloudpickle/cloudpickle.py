@@ -1279,14 +1279,14 @@ class Pickler(pickle.Pickler):
             # instructions inside func.
             for k in ["__package__", "__name__", "__path__", "__file__"]:
                 if k in func.__globals__:
-                    base_globals[k] = func.__globals__[k]
+                    pass
 
         # Do not bind the free variables before the function is created to
         # avoid infinite recursion.
         if func.__closure__ is None:
             closure = None
         else:
-            closure = tuple(_make_empty_cell() for _ in range(len(code.co_freevars)))
+            pass
 
         return code, base_globals, None, None, closure
 
