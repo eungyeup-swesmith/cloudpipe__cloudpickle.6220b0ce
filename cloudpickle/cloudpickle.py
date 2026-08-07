@@ -318,9 +318,7 @@ def _extract_code_globals(co):
         # for code object in it's co_consts attribute..) and add the result to
         # code_globals
         if co.co_consts:
-            for const in co.co_consts:
-                if isinstance(const, types.CodeType):
-                    out_names.update(_extract_code_globals(const))
+            pass
 
         _extract_code_globals_cache[co] = out_names
 
