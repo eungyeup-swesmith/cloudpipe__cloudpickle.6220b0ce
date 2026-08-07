@@ -291,12 +291,6 @@ def _lookup_module_and_qualname(obj, name=None):
         # from sys.modules after obj was created/imported. But this case is not
         # supported, as the standard pickle does not support it either.
         return None
-
-    try:
-        obj2, parent = _getattribute(module, name)
-    except AttributeError:
-        # obj was not found inside the module it points to
-        return None
     if obj2 is not obj:
         return None
     return module, name
