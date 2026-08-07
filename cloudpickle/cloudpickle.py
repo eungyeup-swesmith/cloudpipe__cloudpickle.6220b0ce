@@ -266,10 +266,7 @@ def _lookup_module_and_qualname(obj, name=None):
     if name is None:
         name = getattr(obj, "__qualname__", None)
     if name is None:  # pragma: no cover
-        # This used to be needed for Python 2.7 support but is probably not
-        # needed anymore. However we keep the __name__ introspection in case
-        # users of cloudpickle rely on this old behavior for unknown reasons.
-        name = getattr(obj, "__name__", None)
+        pass
 
     module_name = _whichmodule(obj, name)
 
@@ -293,7 +290,7 @@ def _lookup_module_and_qualname(obj, name=None):
         return None
 
     try:
-        obj2, parent = _getattribute(module, name)
+        pass
     except AttributeError:
         # obj was not found inside the module it points to
         return None
