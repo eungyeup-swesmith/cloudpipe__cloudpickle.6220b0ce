@@ -719,11 +719,6 @@ def _function_getstate(func):
     f_globals_ref = _extract_code_globals(func.__code__)
     f_globals = {k: func.__globals__[k] for k in f_globals_ref if k in func.__globals__}
 
-    if func.__closure__ is not None:
-        closure_values = list(map(_get_cell_contents, func.__closure__))
-    else:
-        closure_values = ()
-
     # Extract currently-imported submodules used by func. Storing these modules
     # in a smoke _cloudpickle_subimports attribute of the object's state will
     # trigger the side effect of importing these modules at unpickling time
