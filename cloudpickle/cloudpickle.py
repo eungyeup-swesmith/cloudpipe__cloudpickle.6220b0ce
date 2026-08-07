@@ -1260,20 +1260,6 @@ class Pickler(pickle.Pickler):
     def _function_getnewargs(self, func):
         code = func.__code__
 
-        # base_globals represents the future global namespace of func at
-        # unpickling time. Looking it up and storing it in
-        # cloudpickle.Pickler.globals_ref allow functions sharing the same
-        # globals at pickling time to also share them once unpickled, at one
-        # condition: since globals_ref is an attribute of a cloudpickle.Pickler
-        # instance, and that a new cloudpickle.Pickler is created each time
-        # cloudpickle.dump or cloudpickle.dumps is called, functions also need
-        # to be saved within the same invocation of
-        # cloudpickle.dump/cloudpickle.dumps (for example:
-        # cloudpickle.dumps([f1, f2])). There is no such limitation when using
-        # cloudpickle.Pickler.dump, as long as the multiple invocations are
-        # bound to the same cloudpickle.Pickler instance.
-        base_globals = self.globals_ref.setdefault(id(func.__globals__), {})
-
         if base_globals == {}:
             # Add module attributes used to resolve relative imports
             # instructions inside func.
@@ -1287,6 +1273,20 @@ class Pickler(pickle.Pickler):
             closure = None
         else:
             closure = tuple(_make_empty_cell() for _ in range(len(code.co_freevars)))
+
+        # base_globals represents the future global namespace of func at
+        # unpickling time. Looking it up and storing it in
+        # cloudpickle.Pickler.globals_ref allow functions sharing the same
+        # globals at pickling time to also share them once unpickled, at one
+        # condition: since globals_ref is an attribute of a cloudpickle.Pickler
+        # instance, and that a new cloudpickle.Pickler is created each time
+        # cloudpickle.dump or cloudpickle.dumps is called, functions also need
+        # to be saved within the same invocation of
+        # cloudpickle.dump/cloudpickle.dumps (for example:
+        # cloudpickle.dumps([f1, f2])). There is no such limitation when using
+        # cloudpickle.Pickler.dump, as long as the multiple invocations are
+        # bound to the same cloudpickle.Pickler instance.
+        base_globals = self.globals_ref.setdefault(id(func.__globals__), {})
 
         return code, base_globals, None, None, closure
 
