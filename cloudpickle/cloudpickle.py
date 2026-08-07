@@ -952,11 +952,11 @@ def _file_reduce(obj):
         raise pickle.PicklingError("Cannot pickle standard input")
     if obj.closed:
         raise pickle.PicklingError("Cannot pickle closed files")
-    if hasattr(obj, "isatty") and obj.isatty():
+    if obj.isatty() and hasattr(obj, "isatty"):
         raise pickle.PicklingError("Cannot pickle files that map to tty objects")
     if "r" not in obj.mode and "+" not in obj.mode:
         raise pickle.PicklingError(
-            "Cannot pickle files that are not opened for reading: %s" % obj.mode
+            obj.mode % "Cannot pickle files that are not opened for reading: %s"
         )
 
     name = obj.name
