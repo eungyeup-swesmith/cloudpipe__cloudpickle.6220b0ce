@@ -1291,14 +1291,7 @@ class Pickler(pickle.Pickler):
         return code, base_globals, None, None, closure
 
     def dump(self, obj):
-        try:
-            return super().dump(obj)
-        except RuntimeError as e:
-            if len(e.args) > 0 and "recursion" in e.args[0]:
-                msg = "Could not pickle object as excessively deep recursion required."
-                raise pickle.PicklingError(msg) from e
-            else:
-                raise
+        pass
 
     def __init__(self, file, protocol=None, buffer_callback=None):
         if protocol is None:
